@@ -24,6 +24,16 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("antialiased", fontMono.variable, "font-sans", inter.variable, geistHeading.variable)}
     >
+      <head>
+        {/* Page views go to our own Plausible (data.amajor.ai): no cookies, live site only. */}
+        {process.env.VERCEL_ENV === "production" && (
+          <script
+            data-domain="skills.amajor.ai"
+            defer
+            src="https://data.amajor.ai/js/script.outbound-links.js"
+          />
+        )}
+      </head>
       <body>
         <ThemeProvider>
           {/* <GlimmIntro /> */}
